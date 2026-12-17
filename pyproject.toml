@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "overnight-agent-checkpoint-ledger"
+version = "0.1.0"
+description = "Persists crash-resilient task DAG checkpoints, artifact hashes, and resumable cursor state for long-running overnight agents"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "Ejaj Mahmud", email = "dev@ejajmahmud.com"}
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+]
+dependencies = []
+
+[project.scripts]
+overnight-agent-checkpoint-ledger = "overnight_agent_checkpoint_ledger.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["overnight_agent_checkpoint_ledger*"]
